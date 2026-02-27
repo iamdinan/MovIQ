@@ -1,4 +1,4 @@
-import { useCallback, useReducer } from 'react';
+import { useCallback, useReducer, useState } from 'react';
 import { getRandomMovie } from '../data/mockMovies';
 
 /**
@@ -63,6 +63,14 @@ function gameReducer(state, action) {
     }
 
     case 'PLAY_AGAIN': {
+      return {
+        ...INITIAL_STATE,
+        screen: 'game',
+        movie: getRandomMovie(),
+      };
+    }
+
+    case 'GO_HOME': {
       return INITIAL_STATE;
     }
 
@@ -81,16 +89,25 @@ function gameReducer(state, action) {
  *   guess: string,
  *   result: GameResult,
  *   maxClues: number,
+ *   isLoading: boolean,
  *   startGame: () => void,
  *   setGuess: (value: string) => void,
  *   submitGuess: () => void,
  *   playAgain: () => void,
+ *   goHome: () => void,
  * }}
  */
 export function useGame() {
   const [state, dispatch] = useReducer(gameReducer, INITIAL_STATE);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const startGame = useCallback(() => dispatch({ type: 'START_GAME' }), []);
+  const startGame = useCallback(() => {
+    setIsLoading(true);
+    setTimeout(() => {
+      dispatch({ type: 'START_GAME' });
+      setIsLoading(false);
+    }, 900);
+  }, []);
 
   const setGuess = useCallback(
     (value) => dispatch({ type: 'SET_GUESS', payload: value }),
@@ -102,7 +119,14 @@ export function useGame() {
     dispatch({ type: 'SUBMIT_GUESS' });
   }, [state.guess]);
 
-  const playAgain = useCallback(() => dispatch({ type: 'PLAY_AGAIN' }), []);
+  const playAgain = useCallback(() => {
+    setIsLoading(true);
+    setTimeout(() => {
+      dispatch({ type: 'PLAY_AGAIN' });
+      setIsLoading(false);
+    }, 900);
+  }, []);
+  const goHome = useCallback(() => dispatch({ type: 'GO_HOME' }), []);
 
   return {
     screen: state.screen,
@@ -111,9 +135,11 @@ export function useGame() {
     guess: state.guess,
     result: state.result,
     maxClues: MAX_CLUES,
+    isLoading,
     startGame,
     setGuess,
     submitGuess,
     playAgain,
+    goHome,
   };
 }

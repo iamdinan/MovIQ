@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f5c842">
+  <!-- Film sprocket holes -->
+  <path d="M4 4h2v2H4V4Zm4 0h2v2H8V4Zm4 0h2v2h-2V4Zm4 0h2v2h-2V4ZM4 8h2v2H4V8Zm8 0h2v2h-2V8ZM4 12h2v2H4v-2Zm8 0h2v2h-2v-2ZM4 16h2v2H4v-2Zm4 0h2v2H8v-2Zm4 0h2v2h-2v-2Zm4 0h2v2h-2v-2Z"/>
+  <!-- Outer rounded frame -->
+  <rect x="2" y="2" width="20" height="20" rx="2" stroke="#f5c842" stroke-width="1.5" fill="none"/>
+</svg>

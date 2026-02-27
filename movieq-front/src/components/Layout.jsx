@@ -6,12 +6,12 @@ import Footer from "./Footer";
  * The content area is flex-1 so the footer is always pushed to the bottom
  * even on short pages.
  *
- * @param {{ children: React.ReactNode }} props
+ * @param {{ children: React.ReactNode, onHome: () => void }} props
  */
-export default function Layout({ children }) {
+export default function Layout({ children, onHome }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
+      <Header onHome={onHome} />
       <div className="flex flex-1 flex-col">{children}</div>
       <Footer />
     </div>
