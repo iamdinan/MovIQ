@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cinema-950: #0a0a0f;
+  --color-cinema-900: #0f0f1a;
+  --color-cinema-800: #1a1a2e;
+  --color-cinema-700: #16213e;
+  --color-gold-400: #f5c842;
+  --color-gold-500: #e6b800;
+  --color-gold-300: #fad96a;
+  --font-display: "Georgia", "Times New Roman", serif;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cinema-950 text-white antialiased;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #f5c842 0%, #fad96a 50%, #e6b800 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-card {
+    background: linear-gradient(
+      145deg,
+      rgba(26, 26, 46, 0.9) 0%,
+      rgba(15, 15, 26, 0.95) 100%
+    );
+  }
+
+  .border-cinema {
+    border: 1px solid rgba(245, 200, 66, 0.2);
+  }
+
+  .glow-gold {
+    box-shadow:
+      0 0 20px rgba(245, 200, 66, 0.15),
+      0 0 40px rgba(245, 200, 66, 0.05);
+  }
+
+  .clue-card-enter {
+    animation: clue-slide-in 0.5s ease-out forwards;
+  }
+}
+
+@keyframes clue-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulse-gold {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 200, 66, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 200, 66, 0);
+  }
+}
