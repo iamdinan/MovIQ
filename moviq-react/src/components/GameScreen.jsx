@@ -55,8 +55,8 @@ export default function GameScreen({
 
         {/* Revealed clue cards */}
         <div className="mb-6 flex flex-col gap-4">
-          {revealedClues.map((text, i) => (
-            <ClueCard key={i} index={i} text={text} total={maxClues} />
+          {revealedClues.map((clue, i) => (
+            <ClueCard key={i} index={i} clue={clue} total={maxClues} />
           ))}
         </div>
 
@@ -78,6 +78,7 @@ export default function GameScreen({
             onSubmit={onSubmit}
             clueIndex={clueIndex}
             maxClues={maxClues}
+            movieTitle={movie.title}
           />
         </div>
 

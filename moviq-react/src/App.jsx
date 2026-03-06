@@ -18,6 +18,7 @@ function App() {
     guess,
     result,
     isLoading,
+    error,
     startGame,
     setGuess,
     submitGuess,
@@ -29,7 +30,14 @@ function App() {
     <>
       {isLoading && <Preloader />}
       <Layout onHome={goHome}>
-        {screen === "landing" && <LandingPage onStart={startGame} />}
+        {error && (
+          <div className="flex flex-1 items-center justify-center px-4">
+            <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-6 py-4 text-center text-sm text-red-400">
+              {error}
+            </p>
+          </div>
+        )}
+        {!error && screen === "landing" && <LandingPage onStart={startGame} />}
 
         {screen === "game" && movie && (
           <GameScreen
