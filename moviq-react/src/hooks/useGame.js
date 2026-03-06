@@ -1,5 +1,5 @@
 import { useCallback, useReducer, useState } from 'react';
-import { getRandomMovie } from '../data/mockMovies';
+import { fetchRandomMovie } from '../api/movieApi';
 
 /**
  * @typedef {'landing' | 'game' | 'result'} Screen
@@ -35,7 +35,7 @@ function gameReducer(state, action) {
       return {
         ...INITIAL_STATE,
         screen: 'game',
-        movie: getRandomMovie(),
+        movie: action.payload,
       };
     }
 
@@ -66,7 +66,7 @@ function gameReducer(state, action) {
       return {
         ...INITIAL_STATE,
         screen: 'game',
-        movie: getRandomMovie(),
+        movie: action.payload,
       };
     }
 
@@ -90,6 +90,7 @@ function gameReducer(state, action) {
  *   result: GameResult,
  *   maxClues: number,
  *   isLoading: boolean,
+ *   error: string | null,
  *   startGame: () => void,
  *   setGuess: (value: string) => void,
  *   submitGuess: () => void,
@@ -100,13 +101,19 @@ function gameReducer(state, action) {
 export function useGame() {
   const [state, dispatch] = useReducer(gameReducer, INITIAL_STATE);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const startGame = useCallback(() => {
+  const startGame = useCallback(async () => {
     setIsLoading(true);
-    setTimeout(() => {
-      dispatch({ type: 'START_GAME' });
+    setError(null);
+    try {
+      const movie = await fetchRandomMovie();
+      dispatch({ type: 'START_GAME', payload: movie });
+    } catch (err) {
+      setError('Failed to load a movie. Is the API running?');
+    } finally {
       setIsLoading(false);
-    }, 900);
+    }
   }, []);
 
   const setGuess = useCallback(
@@ -119,13 +126,19 @@ export function useGame() {
     dispatch({ type: 'SUBMIT_GUESS' });
   }, [state.guess]);
 
-  const playAgain = useCallback(() => {
+  const playAgain = useCallback(async () => {
     setIsLoading(true);
-    setTimeout(() => {
-      dispatch({ type: 'PLAY_AGAIN' });
+    setError(null);
+    try {
+      const movie = await fetchRandomMovie();
+      dispatch({ type: 'PLAY_AGAIN', payload: movie });
+    } catch (err) {
+      setError('Failed to load a movie. Is the API running?');
+    } finally {
       setIsLoading(false);
-    }, 900);
+    }
   }, []);
+
   const goHome = useCallback(() => dispatch({ type: 'GO_HOME' }), []);
 
   return {
@@ -136,6 +149,7 @@ export function useGame() {
     result: state.result,
     maxClues: MAX_CLUES,
     isLoading,
+    error,
     startGame,
     setGuess,
     submitGuess,

@@ -7,6 +7,7 @@
  *   onSubmit: () => void,
  *   clueIndex: number,
  *   maxClues: number,
+ *   movieTitle: string,
  *   disabled?: boolean,
  * }} props
  */
@@ -16,10 +17,17 @@ export default function GuessInput({
   onSubmit,
   clueIndex,
   maxClues,
+  movieTitle,
   disabled = false,
 }) {
   const isLastClue = clueIndex === maxClues - 1;
   const remainingGuesses = maxClues - clueIndex;
+
+  const trimmed = value.trim();
+  const showSuggestion =
+    trimmed.length >= 2 &&
+    movieTitle.toLowerCase().startsWith(trimmed.toLowerCase()) &&
+    trimmed.toLowerCase() !== movieTitle.toLowerCase();
 
   /**
    * @param {React.FormEvent<HTMLFormElement>} e
@@ -58,6 +66,7 @@ export default function GuessInput({
           autoComplete="off"
           spellCheck="false"
           aria-label="Movie title"
+          aria-autocomplete="list"
           className="
             min-w-0 flex-1 rounded-lg border border-zinc-700 bg-cinema-800 px-4 py-3
             text-sm text-white placeholder-zinc-500
@@ -83,6 +92,32 @@ export default function GuessInput({
           Submit
         </button>
       </form>
+
+      {/* Autocomplete suggestion */}
+      {showSuggestion && (
+        <button
+          type="button"
+          onClick={() => onChange(movieTitle)}
+          className="flex w-full items-center gap-2 rounded-lg border border-gold-400/20 bg-cinema-800 px-4 py-2.5 text-left text-sm transition-colors duration-150 hover:border-gold-400/50 hover:bg-cinema-700"
+          aria-label={`Suggestion: ${movieTitle}`}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            className="h-3.5 w-3.5 shrink-0 text-gold-400/60"
+            aria-hidden="true"
+          >
+            <path
+              fillRule="evenodd"
+              d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+              clipRule="evenodd"
+            />
+          </svg>
+          <span className="text-zinc-400">Did you mean&nbsp;</span>
+          <span className="font-medium text-white">{movieTitle}</span>
+        </button>
+      )}
     </div>
   );
 }

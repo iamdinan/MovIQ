@@ -112,11 +112,8 @@ export default function ResultScreen({
         </div>
 
         {/* Movie info */}
-        <div>
+        <div className="text-center">
           <h3 className="mb-3 text-2xl font-bold text-white">{movie.title}</h3>
-          <p className="text-sm leading-relaxed text-zinc-400">
-            {movie.description}
-          </p>
         </div>
 
         {/* Play again */}
