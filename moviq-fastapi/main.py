@@ -15,7 +15,7 @@ load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 TMDB_API_KEY = os.getenv("TMDB_API_KEY")
 TMDB_BASE_URL = os.getenv("TMDB_BASE_URL")
 TMDB_IMAGE_BASE = os.getenv("TMDB_IMAGE_BASE")
-CORS_ORIGINS = os.getenv("CORS_ORIGINS").split(",")
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 
 app = FastAPI(title="MovIQ API", version="1.0.0")
 
