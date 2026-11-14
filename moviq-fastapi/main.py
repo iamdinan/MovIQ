@@ -148,7 +148,7 @@ async def _build_movie_response(movie_id: int) -> MovieResponse:
 
 @app.get("/")
 async def root():
-    return {"message": "MovIQ API is running"}
+    return {"message": "MovIQ is Online !!!"}
 
 
 @app.get("/movie/random", response_model=MovieResponse)
