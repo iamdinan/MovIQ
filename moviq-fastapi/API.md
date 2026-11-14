@@ -3,6 +3,10 @@
 Base URL: `http://localhost:8000`
 Interactive docs: `http://localhost:8000/docs`
 
+When deployed as a Vercel project, set the project root to `moviq-fastapi`.
+The Vercel configuration forwards requests through `api/index.py` while
+preserving the FastAPI path, so the deployed base URL can be used directly.
+
 ---
 
 ## Endpoints
