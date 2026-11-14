@@ -10,7 +10,7 @@ export default function Footer() {
         <p className="text-[11px] font-light tracking-[0.25em] text-zinc-600 uppercase">
           &copy; {year} &ensp;
           <span className="font-medium tracking-[0.3em] text-zinc-400">
-            Made with ❤️ by Dinan
+            Enchanted by Dinan🪄
           </span>
         </p>
       </div>
